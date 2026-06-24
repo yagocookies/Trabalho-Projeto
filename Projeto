@@ -1,0 +1,144 @@
+# Sistema de Controle de Vendas
+
+produtos = {}
+vendas = []
+
+def cadastrar_produto():
+    print("\n=== CADASTRO DE PRODUTO ===")
+
+    codigo = input("Código do produto: ")
+
+    if codigo in produtos:
+        print("Produto já cadastrado!")
+        return
+
+    nome = input("Nome do produto: ")
+    preco = float(input("Preço: "))
+    estoque = int(input("Quantidade em estoque: "))
+
+    produtos[codigo] = {
+        "nome": nome,
+        "preco": preco,
+        "estoque": estoque
+    }
+
+    print("Produto cadastrado com sucesso!")
+
+
+def listar_produtos():
+    print("\n=== LISTA DE PRODUTOS ===")
+
+    if not produtos:
+        print("Nenhum produto cadastrado.")
+        return
+
+    for codigo, dados in produtos.items():
+        print(
+            f"Código: {codigo} | "
+            f"Nome: {dados['nome']} | "
+            f"Preço: R$ {dados['preco']:.2f} | "
+            f"Estoque: {dados['estoque']}"
+        )
+
+
+def registrar_venda():
+    print("\n=== REGISTRAR VENDA ===")
+
+    codigo = input("Código do produto: ")
+
+    if codigo not in produtos:
+        print("Produto não encontrado!")
+        return
+
+    quantidade = int(input("Quantidade vendida: "))
+
+    if quantidade > produtos[codigo]["estoque"]:
+        print("Estoque insuficiente!")
+        return
+
+    total = quantidade * produtos[codigo]["preco"]
+
+    produtos[codigo]["estoque"] -= quantidade
+
+    vendas.append({
+        "produto": produtos[codigo]["nome"],
+        "quantidade": quantidade,
+        "valor": total
+    })
+
+    print(f"Venda registrada!")
+    print(f"Valor total: R$ {total:.2f}")
+
+
+def relatorio_vendas():
+    print("\n=== RELATÓRIO DE VENDAS ===")
+
+    if not vendas:
+        print("Nenhuma venda registrada.")
+        return
+
+    total_geral = 0
+
+    for venda in vendas:
+        print(
+            f"Produto: {venda['produto']} | "
+            f"Qtd: {venda['quantidade']} | "
+            f"Valor: R$ {venda['valor']:.2f}"
+        )
+
+        total_geral += venda["valor"]
+
+    print("\n--------------------------")
+    print(f"Faturamento Total: R$ {total_geral:.2f}")
+
+
+def relatorio_estoque():
+    print("\n=== RELATÓRIO DE ESTOQUE ===")
+
+    if not produtos:
+        print("Nenhum produto cadastrado.")
+        return
+
+    for codigo, dados in produtos.items():
+        print(
+            f"Código: {codigo} | "
+            f"Nome: {dados['nome']} | "
+            f"Estoque Atual: {dados['estoque']}"
+        )
+
+
+while True:
+    print("\n")
+    print("=" * 40)
+    print("SISTEMA DE CONTROLE DE VENDAS")
+    print("=" * 40)
+    print("1 - Cadastrar Produto")
+    print("2 - Listar Produtos")
+    print("3 - Registrar Venda")
+    print("4 - Relatório de Vendas")
+    print("5 - Relatório de Estoque")
+    print("0 - Sair")
+
+    opcao = input("Escolha uma opção: ")
+
+    if opcao == "1":
+        cadastrar_produto()
+
+    elif opcao == "2":
+        listar_produtos()
+
+    elif opcao == "3":
+        registrar_venda()
+
+    elif opcao == "4":
+        relatorio_vendas()
+
+    elif opcao == "5":
+        relatorio_estoque()
+
+    elif opcao == "0":
+        print("Sistema encerrado.")
+        break
+
+    else:
+        print("Opção inválida!")
